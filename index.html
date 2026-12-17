@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>في ضيافة القرآن - متابعة الختمة الأسبوعية</title>
+    <!-- استيراد خطوط عربية أنيقة: Tajawal و Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        parchment: '#FAF7F2',
+                        emeraldDeep: '#1B4332',
+                        emeraldForest: '#234E3D',
+                        goldAccent: '#C89D54',
+                        goldDark: '#A67C37',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            background-image: radial-gradient(#C89D54 0.6px, transparent 0.6px), radial-gradient(#1B4332 0.4px, #FAF7F2 0.4px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            font-family: 'Tajawal', sans-serif;
+            color: #1F2937;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* زخرفة هندسية خفيفة للرأس */
+        .hero-pattern {
+            background-color: #1B4332;
+            background-image: 
+                linear-gradient(135deg, rgba(200, 157, 84, 0.08) 25%, transparent 25%), 
+                linear-gradient(225deg, rgba(200, 157, 84, 0.08) 25%, transparent 25%), 
+                linear-gradient(45deg, rgba(200, 157, 84, 0.08) 25%, transparent 25%), 
+                linear-gradient(315deg, rgba(200, 157, 84, 0.08) 25%, #1B4332 25%);
+            background-position: 20px 0, 20px 0, 0 0, 0 0;
+            background-size: 40px 40px;
+            background-repeat: repeat;
+        }
+
+        /* تأثيرات البطاقات */
+        .juz-card {
+            transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+            user-select: none;
+        }
+        .juz-card:hover {
+            transform: translateY(-2px);
+        }
+        .juz-card:active {
+            transform: scale(0.97);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EFE6;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C89D54;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A67C37;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:px-6 md:px-8 flex flex-col items-center">
+
+    <!-- الحاوية الرئيسية -->
+    <div class="w-full max-w-6xl flex flex-col gap-5">
+
+        <!-- ===================================================================== -->
+        <!-- 1. البطاقة العلوية الرئيسية (Top Hero Header Card) -->
+        <!-- ===================================================================== -->
+        <header class="hero-pattern rounded-3xl p-5 sm:p-7 shadow-xl border-b-4 border-[#C89D54] text-white relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- العنوان والشارات -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#C89D54]/20 text-[#F3D59B] border border-[#C89D54]/40">
+                            <span>📖</span>
+                            <span>في ضيافة القرآن</span>
+                        </span>
+                        <!-- شارة الأسبوع في الدورة -->
+                        <span id="cycle-day-badge" class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#C89D54] text-[#1B4332] shadow-sm">
+                            الأسبوع 1 من 30
+                        </span>
+                        <!-- مؤشر الاتصال المباشر -->
+                        <span id="sync-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-emerald-100 border border-white/15 flex items-center gap-1.5 backdrop-blur-xs">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="sync-text">جاري المزامنة...</span>
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-[#FAF7F2] tracking-wide">
+                        في ضيافة القرآن
+                    </h1>
+
+                    <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-emerald-100/90">
+                        <div class="flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-lg">
+                            <span>📅</span>
+                            <span id="date-display">---</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-lg">
+                            <span>⏰</span>
+                            <span>الإقفال: الخميس 11:30 مساءً</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر مشاركة الرابط السريع -->
+                <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+                    <button onclick="copyGroupShareLink()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C89D54] hover:bg-[#d6ab61] text-[#1B4332] font-extrabold text-xs sm:text-sm shadow-md transition-all active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                        </svg>
+                        <span>مشاركة الرابط</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- 2. شريط التحكم التفاعلي ونسبة الإنجاز (Interactive Control & Progress Bar) -->
+        <!-- ===================================================================== -->
+        <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-[#E6DFD3] space-y-5">
+            
+            <!-- الصف الأول: التبديل بين هذا الأسبوع والأسبوع الماضي + زر قائمة غير المنجزين -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                
+                <!-- أزرار التبديل المقسمة (Segmented Toggle) -->
+                <div class="inline-flex p-1 rounded-2xl bg-[#F3EFE6] border border-[#E5DEC9]">
+                    <button id="btn-today" onclick="switchView('today')" class="px-5 py-2 rounded-xl text-sm font-extrabold transition-all bg-[#1B4332] text-white shadow-xs">
+                        هذا الأسبوع (تفاعلي)
+                    </button>
+                    <button id="btn-yesterday" onclick="switchView('yesterday')" class="px-5 py-2 rounded-xl text-sm font-bold transition-all text-gray-600 hover:text-gray-900">
+                        الأسبوع الماضي (تفاعلي)
+                    </button>
+                </div>
+
+                <!-- تنبيه وضع العرض (يظهر عند اختيار الأسبوع الماضي) -->
+                <div id="view-mode-alert" class="hidden items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
+                    <span>✍️</span>
+                    <span>أنت تستعرض سجل الأسبوع الماضي (يمكنك تحديث القراءة)</span>
+                </div>
+
+                <!-- زر قائمة غير المنجزين -->
+                <button onclick="openIncompleteModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FDF8EE] hover:bg-[#F9EED7] text-[#8C621E] border border-[#E6C88A] font-extrabold text-xs sm:text-sm shadow-2xs transition-all active:scale-95">
+                    <span>📋</span>
+                    <span>قائمة غير المنجزين</span>
+                    <span id="incomplete-badge" class="bg-[#C89D54] text-white text-xs px-2.5 py-0.5 rounded-full font-extrabold">30</span>
+                </button>
+            </div>
+
+            <!-- الصف الثاني: شريط التقدم المرئي والإحصائيات الدقيقة -->
+            <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-[#EBE4D5] space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-bold">
+                        <span class="flex items-center gap-1.5 text-emerald-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                            <span id="stat-completed">تم الإنجاز: 0</span>
+                        </span>
+                        <span class="flex items-center gap-1.5 text-sky-800">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                            <span id="stat-incomplete">غير منجز: 30</span>
+                        </span>
+                        <span class="flex items-center gap-1.5 text-stone-600">
+                            <span class="w-2.5 h-2.5 rounded-full bg-stone-400"></span>
+                            <span id="stat-not-taken">غير مأخوذ: 0</span>
+                        </span>
+                    </div>
+                    <span id="progress-percent-text" class="font-extrabold text-[#1B4332] bg-emerald-100/80 px-2.5 py-0.5 rounded-lg">
+                        نسبة الإنجاز: 0%
+                    </span>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="w-full h-3 bg-[#E8E2D5] rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-[#1B4332] to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- الصف الثالث: البحث السريع وأزرار التصفية -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-1">
+                
+                <!-- حقل البحث عن اسم المشترك -->
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" id="search-input" oninput="handleSearchInput(this.value)" placeholder="ابحث باسم المشترك أو رقم الجزء..." class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9C8] text-sm font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1B4332]/30 focus:border-[#1B4332]">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
+                </div>
+
+                <!-- أزرار التصفية (Filter Pills) -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#1B4332] text-white transition-all">
+                        الكل (30)
+                    </button>
+                    <button onclick="setFilter('completed')" id="filter-completed" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F3EFE6] text-gray-700 hover:bg-emerald-50 transition-all">
+                        ✓ تم الإنجاز
+                    </button>
+                    <button onclick="setFilter('incomplete')" id="filter-incomplete" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F3EFE6] text-gray-700 hover:bg-sky-50 transition-all">
+                        ⏳ غير منجز
+                    </button>
+                    <button onclick="setFilter('not_taken')" id="filter-not_taken" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F3EFE6] text-gray-700 hover:bg-stone-200 transition-all">
+                        ○ غير مأخوذ
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. شبكة البطاقات الـ 30 (30-Day Grid of Juz Cards) -->
+        <!-- ===================================================================== -->
+        <main>
+            <div class="flex items-center justify-between mb-3 px-1">
+                <p class="text-xs sm:text-sm font-bold text-[#1B4332]/80 flex items-center gap-1.5">
+                    <span>👆</span>
+                    <span>اضغط على بطاقتك لتحديث حالة القراءة مباشرة للجميع</span>
+                </p>
+                <span id="visible-cards-count" class="text-xs font-bold text-gray-500">عرض 30 جزءاً</span>
+            </div>
+
+            <div id="cards-grid" class="grid grid-cols-3 gap-2 sm:gap-3.5">
+                <!-- يتم توليد البطاقات الـ 30 هنا بواسطة الجافاسكربت -->
+            </div>
+
+            <!-- رسالة عند عدم وجود نتائج بحث -->
+            <div id="empty-search-state" class="hidden bg-white rounded-3xl p-10 text-center border border-[#E6DFD3] shadow-xs mt-2">
+                <div class="text-4xl mb-2">🔍</div>
+                <h3 class="text-base font-extrabold text-gray-800 mb-1">لا توجد نتائج مطابقة</h3>
+                <p class="text-xs text-gray-500 mb-4">جرب البحث باسم مختلف أو قم بإلغاء التصفية الحالية</p>
+                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold">
+                    إظهار جميع الأجزاء
+                </button>
+            </div>
+        </main>
+
+        <!-- التذييل -->
+        <footer class="mt-2 py-4 px-3 border-t border-[#E2D9C8] flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+            <p class="font-bold text-[#1B4332]">
+                ملاحظة: تنتقل الأسماء تلقائياً خانة واحدة كل أسبوع بعد الإقفال يوم الخميس الساعة 11:30 مساءً.
+            </p>
+            <p class="font-medium">
+                التحديثات متزامنة لحظياً لجميع أعضاء المجموعة
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- النافذة المنبثقة 1: قائمة غير المنجزين (Incomplete Names Modal) -->
+    <!-- ===================================================================== -->
+    <div id="incomplete-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#FAF7F2] rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[85vh] border border-[#C89D54]/40">
+            <!-- رأس النافذة -->
+            <div class="bg-[#1B4332] px-5 py-4 flex items-center justify-between text-white border-b-2 border-[#C89D54]">
+                <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2" id="incomplete-modal-title">
+                    <span>📋</span>
+                    <span>قائمة غير المنجزين (هذا الأسبوع)</span>
+                </h3>
+                <button onclick="closeModal('incomplete-modal')" class="p-1.5 rounded-xl hover:bg-white/10 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- محتوى القائمة -->
+            <div class="p-5 overflow-y-auto flex-1">
+                <div id="incomplete-list-container" class="space-y-2">
+                    <!-- تملأ تلقائياً -->
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="p-4 bg-white border-t border-[#E6DFD3] flex items-center gap-3">
+                <button onclick="copyIncompleteList()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1B4332] hover:bg-[#234E3D] text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#F3D59B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>نسخ القائمة للواتساب</span>
+                </button>
+                <button onclick="closeModal('incomplete-modal')" class="py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs sm:text-sm transition-all">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- النافذة المنبثقة 2: تأكيد إتمام أو إلغاء قراءة الجزء (Confirm Modal) -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#FAF7F2] rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden border border-[#C89D54]/40">
+            <!-- رأس النافذة -->
+            <div id="confirm-modal-header" class="bg-[#1B4332] px-5 py-4 flex items-center justify-between text-white border-b-2 border-[#C89D54]">
+                <h3 id="confirm-modal-title" class="text-base font-extrabold flex items-center gap-2">
+                    <span id="confirm-modal-icon">📖</span>
+                    <span id="confirm-modal-heading">تأكيد القراءة</span>
+                </h3>
+                <button onclick="cancelStatusChange()" class="p-1.5 rounded-xl hover:bg-white/10 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- نص الرسالة وتفاصيل الجزء -->
+            <div class="p-5 text-center space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-[#EDE5D5] text-[#1B4332]">
+                    <span id="confirm-juz-label">الجزء 1</span>
+                    <span>•</span>
+                    <span id="confirm-name-label">---</span>
+                </div>
+                <p id="confirm-message-text" class="text-sm sm:text-base font-extrabold text-gray-800 leading-relaxed">
+                    هل تريد تأكيد قراءة الجزء؟
+                </p>
+            </div>
+
+            <!-- أزرار التأكيد والإلغاء -->
+            <div class="p-4 bg-white border-t border-[#E6DFD3] flex items-center gap-3">
+                <button id="confirm-action-btn" onclick="executeConfirmedStatusChange()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1B4332] hover:bg-[#234E3D] text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+                    تأكيد
+                </button>
+                <button onclick="cancelStatusChange()" class="py-2.5 px-4 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs sm:text-sm transition-all">
+                    تراجع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1B4332] text-white px-5 py-3 rounded-2xl shadow-xl border border-[#C89D54]/50 flex items-center gap-2.5 text-xs sm:text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+        <span id="toast-icon">✓</span>
+        <span id="toast-message">تم التحديث</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- البرمجة والمنطق مع المزامنة الفورية (Firebase Firestore Real-time) -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // قائمة الأسماء الثلاثين المعتمدة
+        // (تُرتب بحيث تكون بالترتيب المعتمد للأسبوع القادم بعد انتقال الخميس 11:30 م، وتعود خانة واحدة للوراء الآن)
+        const DEFAULT_NAMES = [
+            "بتول أم حيدر",
+            "كلثم دعيبل",
+            "أم سيد محمد",
+            "إيمان أم فاطمة",
+            "عقيله حبيب",
+            "أم أحمد آل مسباح",
+            "زينب الدعيبل",
+            "منى الناصر",
+            "أم زينب آل محمود",
+            "زينب رضا الناصر",
+            "أم سلمان الجارودي",
+            "منى العلوان",
+            "أم رضا آل دعيبل",
+            "زينب حبيب",
+            "زينب أم ماريا",
+            "معصومة المبارك",
+            "أم عبد الله أسعد",
+            "أم حوراء",
+            "نرجس حبيب",
+            "شيماء أم ناز",
+            "نرجس",
+            "تغريد الناصر",
+            "نورة الوباري",
+            "زهراء أم منتظر",
+            "أم محمد رضا",
+            "أم فدك",
+            "سارة",
+            "فاطمة الغانم",
+            "أم حسن آل خميس",
+            "ليلى أم أحمد"
+        ];
+
+        // تهيئة متغيرات Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'khatma-30-days-v2';
+
+        // بيانات مشروع Firebase الخاصة بك (مُفعّلة للرفع الخارجي والمزامنة الفورية)
+        const EXTERNAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAJIC8feVeOauXK0u4Y91ZjoO3Rs3gROzA",
+            authDomain: "fi-diyafat-al-quran.firebaseapp.com",
+            projectId: "fi-diyafat-al-quran",
+            storageBucket: "fi-diyafat-al-quran.firebasestorage.app",
+            messagingSenderId: "311797839312",
+            appId: "1:311797839312:web:a9dbae416d0fd2c3ed75d5",
+            measurementId: "G-J2CTQM82WT"
+        };
+
+        const isExternalConfigFilled = EXTERNAL_FIREBASE_CONFIG.apiKey && !EXTERNAL_FIREBASE_CONFIG.apiKey.includes("ضع_");
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : (isExternalConfigFilled ? EXTERNAL_FIREBASE_CONFIG : null);
+
+        const FIXED_GROUP_ID = 'fi-diyafat-al-quran';
+        
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeGroup = null;
+
+        // الحالة العامة للتطبيق
+        let appState = {
+            groupId: FIXED_GROUP_ID,
+            names: [...DEFAULT_NAMES],
+            // تم ضبط تاريخ البداية للأسبوع القادم (17 ديسمبر 2026، 11:30 م)
+            // وبذلك تكون الأسماء الحالية متأخرة خانة واحدة (-1)، وعند الساعة 11:30 م الليلة تتقدم خانة لتصبح بالترتيب المعتمد للأسبوع القادم
+            startDate: "2026-12-17",
+            cutoffDay: 4, // 4 = الخميس الساعة 11:30 مساءً
+            cutoffTime: "23:30",
+            records: {},
+            viewMode: 'today', // 'today' = هذا الأسبوع، 'yesterday' = الأسبوع الماضي
+            previewDayOffset: null,
+            searchQuery: '',
+            statusFilter: 'all' // 'all', 'completed', 'incomplete', 'not_taken'
+        };
+
+        // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD
+        function getTodayDateString() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // الحصول على الرابط الكامل للمشاركة
+        function getShareableUrl() {
+            try {
+                return window.location.href.split('#')[0];
+            } catch (e) {
+                return `${window.location.origin}${window.location.pathname}`;
+            }
+        }
+
+        // تحديث مؤشر حالة الاتصال في الواجهة
+        function updateSyncStatus(status) {
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-text');
+            if (!dot || !text) return;
+
+            if (status === 'connected') {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                text.textContent = "متصل • تحديث فوري";
+            } else if (status === 'connecting') {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                text.textContent = "جاري المزامنة...";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-red-400";
+                text.textContent = "وضع محلي";
+            }
+        }
+
+        // تهيئة الاتصال بـ Firebase Firestore والاشتراك في تحديثات المجموعة
+        async function initRealtimeSync() {
+            appState.groupId = FIXED_GROUP_ID;
+            renderApp();
+
+            if (!firebaseConfig) {
+                updateSyncStatus('offline');
+                return;
+            }
+
+            try {
+                updateSyncStatus('connecting');
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // محاولة تسجيل الدخول إن كان متاحاً، وتجاوزه في حال لم يكن Anonymous مفعّلاً في Firebase
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = auth.currentUser;
+                } else {
+                    try {
+                        await signInAnonymously(auth);
+                        currentUser = auth.currentUser;
+                    } catch (authErr) {
+                        console.warn("لم يتم تفعيل الدخول المجهول (Anonymous)، سيتم الاتصال مباشرة بـ Firestore:", authErr.code || authErr.message);
+                        currentUser = null;
+                    }
+                }
+
+                // الاشتراك في تحديثات المجموعة مباشرة
+                subscribeToGroupDoc(appState.groupId);
+            } catch (error) {
+                console.error("خطأ في المصادقة أو الاتصال السحابي:", error);
+                updateSyncStatus('offline');
+                showToast(`تعذر الاتصال: ${error.code || error.message}`, "⚠️");
+            }
+        }
+
+        // الاستماع الفوري لتغييرات وثيقة المجموعة في Firestore
+        function subscribeToGroupDoc(groupId) {
+            if (!db) return;
+
+            if (unsubscribeGroup) {
+                unsubscribeGroup();
+            }
+
+            const groupDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'khatma_groups', groupId);
+
+            unsubscribeGroup = onSnapshot(groupDocRef, async (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    appState.names = Array.isArray(data.names) && data.names.length === 30 ? data.names : [...DEFAULT_NAMES];
+                    appState.startDate = data.startDate || "2026-12-17";
+                    appState.cutoffDay = typeof data.cutoffDay === 'number' ? data.cutoffDay : 4;
+                    appState.cutoffTime = data.cutoffTime || "23:30";
+                    appState.records = data.records || {};
+
+                    updateSyncStatus('connected');
+                    renderApp();
+                } else {
+                    const initialData = {
+                        groupId: groupId,
+                        names: [...DEFAULT_NAMES],
+                        startDate: "2026-12-17",
+                        cutoffDay: 4,
+                        cutoffTime: "23:30",
+                        records: {},
+                        createdAt: new Date().toISOString()
+                    };
+                    try {
+                        await setDoc(groupDocRef, initialData);
+                        updateSyncStatus('connected');
+                    } catch (err) {
+                        console.error("خطأ في تهيئة الختمة:", err);
+                        updateSyncStatus('offline');
+                    }
+                }
+            }, (error) => {
+                console.error("خطأ في المزامنة الفورية:", error);
+                updateSyncStatus('offline');
+            });
+        }
+
+        /**
+         * حساب بداية الأسبوع المرجعي بناءً على يوم وساعة الإقفال (الخميس 11:30 م)
+         */
+        function getAnchorWeekStart(dateObj, cutoffDay, cutHour, cutMin) {
+            const d = new Date(dateObj);
+            const currentDay = d.getDay();
+            let diff = (currentDay - cutoffDay + 7) % 7;
+            if (diff === 0 && (d.getHours() < cutHour || (d.getHours() === cutHour && d.getMinutes() < cutMin))) {
+                diff = 7;
+            }
+            d.setDate(d.getDate() - diff);
+            d.setHours(0, 0, 0, 0);
+            return d;
+        }
+
+        function calculateCycleInfo() {
+            const [cutHour, cutMin] = (appState.cutoffTime || "23:30").split(':').map(Number);
+            const cutoffDay = typeof appState.cutoffDay === 'number' ? appState.cutoffDay : 4;
+
+            if (appState.previewDayOffset !== null) {
+                const base = new Date(appState.startDate + "T00:00:00");
+                base.setDate(base.getDate() + (appState.previewDayOffset * 7));
+                return {
+                    elapsedWeeks: appState.previewDayOffset,
+                    effectiveDate: base
+                };
+            }
+
+            const now = new Date();
+            const currentWeekAnchor = getAnchorWeekStart(now, cutoffDay, cutHour, cutMin);
+
+            // تاريخ بداية الختمة: 17 ديسمبر 2026، الساعة 11:30 مساءً
+            const startObj = new Date(appState.startDate + "T23:30:00");
+            const startWeekAnchor = getAnchorWeekStart(startObj, cutoffDay, cutHour, cutMin);
+
+            const diffTime = currentWeekAnchor.getTime() - startWeekAnchor.getTime();
+            const diffWeeks = Math.round(diffTime / (1000 * 60 * 60 * 24 * 7));
+
+            return {
+                elapsedWeeks: diffWeeks,
+                effectiveDate: currentWeekAnchor
+            };
+        }
+
+        /**
+         * الحصول على رقم الأسبوع المعروض في الدورة (من 1 إلى 30)
+         * تم ضبط الإزاحة (+20) بحيث يكون هذا الأسبوع (elapsedWeeks = -1) هو الأسبوع 20 من 30،
+         * والأسبوع القادم (elapsedWeeks = 0) هو الأسبوع 21 من 30.
+         */
+        function getDisplayWeekNumber(weekOffset) {
+            return (((weekOffset + 20) % 30) + 30) % 30 + 1;
+        }
+
+        /**
+         * مفتاح الأسبوع في قاعدة البيانات (week_1 إلى week_30 مع رقم الدورة)
+         */
+        function getWeekRecordKey(weekOffset) {
+            const cycleNumber = Math.floor(weekOffset / 30);
+            const weekInCycle = (((weekOffset % 30) + 30) % 30) + 1;
+            return cycleNumber === 0 ? `week_${weekInCycle}` : `c${cycleNumber}_week_${weekInCycle}`;
+        }
+
+        // الحصول على حالة جزء معين في أسبوع معين
+        function getSlotStatus(weekKey, slotIndex, assignedName) {
+            const weekRecord = appState.records[weekKey] || {};
+            if (weekRecord[slotIndex]) {
+                return weekRecord[slotIndex];
+            }
+            return assignedName.trim() === "" ? "not_taken" : "incomplete";
+        }
+
+        /**
+         * حساب اسم المشترك المخصص للخانة (الجزء) حسب الأسبوع الحالي في الدورة
+         * يتحرك كل اسم خانة واحدة للأمام مع كل أسبوع جديد
+         */
+        function getAssignedName(slotIndex, weekOffset) {
+            const total = 30;
+            const originalIndex = (((slotIndex - weekOffset) % total) + total) % total;
+            return appState.names[originalIndex] || "";
+        }
+
+        // دوال البحث والتصفية
+        window.handleSearchInput = function(value) {
+            appState.searchQuery = value;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) {
+                if (value.trim().length > 0) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+            renderApp();
+        };
+
+        window.clearSearch = function() {
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            window.handleSearchInput('');
+        };
+
+        window.setFilter = function(filterValue) {
+            appState.statusFilter = filterValue;
+            renderApp();
+        };
+
+        window.resetFilters = function() {
+            appState.statusFilter = 'all';
+            window.clearSearch();
+        };
+
+        // تبديل وضع العرض بين "هذا الأسبوع" و "الأسبوع الماضي"
+        window.switchView = function(mode) {
+            appState.viewMode = mode;
+            renderApp();
+        };
+
+        // النقر على بطاقة لتحديث حالتها ومزامنتها فوراً مع الجميع
+        let pendingStatusChange = null;
+
+        // تطبيق تحديث الحالة وحفظه سحابياً بعد التأكيد
+        async function applyStatusChange(slotIndex, nextStatus, assignedName, isLastWeek, weekKey) {
+            // تحديث فوري متفائل في الواجهة (Optimistic UI)
+            if (!appState.records[weekKey]) {
+                appState.records[weekKey] = {};
+            }
+            appState.records[weekKey][slotIndex] = nextStatus;
+            renderApp();
+
+            // حفظ التغيير في السحابة ليظهر لجميع المشتركين فوراً
+            if (db) {
+                try {
+                    const groupDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'khatma_groups', appState.groupId);
+                    await setDoc(groupDocRef, {
+                        records: {
+                            [weekKey]: {
+                                [slotIndex]: nextStatus
+                            }
+                        }
+                    }, { merge: true });
+
+                    const statusLabel = nextStatus === 'completed' ? 'تم الإنجاز ✓' : (nextStatus === 'incomplete' ? 'غير منجز' : 'غير مأخوذ');
+                    const weekTag = isLastWeek ? ' (الأسبوع الماضي)' : '';
+                    const displayName = assignedName.trim() || `الجزء ${slotIndex + 1}`;
+                    showToast(`${displayName}${weekTag}: ${statusLabel}`, nextStatus === 'completed' ? '✅' : '🔄');
+                } catch (err) {
+                    console.error("خطأ في تحديث الحالة:", err);
+                    showToast(`تعذر الحفظ: ${err.code || err.message}`, "❌");
+                }
+            }
+        }
+
+        // إغلاق نافذة التأكيد دون تغيير الحالة
+        window.cancelStatusChange = function() {
+            pendingStatusChange = null;
+            closeModal('confirm-modal');
+        };
+
+        // تنفيذ التغيير بعد ضغط زر التأكيد في النافذة المنبثقة
+        window.executeConfirmedStatusChange = async function() {
+            if (!pendingStatusChange) return;
+            const changeData = pendingStatusChange;
+            pendingStatusChange = null;
+            closeModal('confirm-modal');
+
+            await applyStatusChange(
+                changeData.slotIndex,
+                changeData.nextStatus,
+                changeData.assignedName,
+                changeData.isLastWeek,
+                changeData.weekKey
+            );
+        };
+
+        window.handleCardClick = async function(slotIndex) {
+            if (appState.previewDayOffset !== null) {
+                showToast("أنت في وضع المعاينة المحلية، عد للتوقيت الفعلي للتحديث", "ℹ️");
+                return;
+            }
+
+            const cycleInfo = calculateCycleInfo();
+            const isLastWeek = appState.viewMode === 'yesterday';
+            const targetOffset = isLastWeek ? cycleInfo.elapsedWeeks - 1 : cycleInfo.elapsedWeeks;
+            const weekKey = getWeekRecordKey(targetOffset);
+            const assignedName = getAssignedName(slotIndex, targetOffset);
+            const currentStatus = getSlotStatus(weekKey, slotIndex, assignedName);
+
+            // دورة التبديل: غير مأخوذ -> غير منجز -> تم الإنجاز -> غير منجز
+            let nextStatus;
+            if (assignedName.trim() === "") {
+                if (currentStatus === 'not_taken') nextStatus = 'incomplete';
+                else if (currentStatus === 'incomplete') nextStatus = 'completed';
+                else nextStatus = 'not_taken';
+            } else {
+                if (currentStatus === 'not_taken') nextStatus = 'incomplete';
+                else if (currentStatus === 'incomplete') nextStatus = 'completed';
+                else nextStatus = 'incomplete';
+            }
+
+            // طلب تأكيد صريح عند إتمام الإنجاز أو عند إلغاء الإنجاز
+            const isCompleting = nextStatus === 'completed';
+            const isCancelingCompletion = currentStatus === 'completed' && nextStatus !== 'completed';
+
+            if (isCompleting || isCancelingCompletion) {
+                pendingStatusChange = {
+                    slotIndex,
+                    nextStatus,
+                    assignedName,
+                    isLastWeek,
+                    weekKey
+                };
+
+                const displayName = assignedName.trim() || "غير مأخوذ";
+                document.getElementById('confirm-juz-label').textContent = `الجزء ${slotIndex + 1}`;
+                document.getElementById('confirm-name-label').textContent = displayName;
+
+                const headerEl = document.getElementById('confirm-modal-header');
+                const iconEl = document.getElementById('confirm-modal-icon');
+                const headingEl = document.getElementById('confirm-modal-heading');
+                const msgEl = document.getElementById('confirm-message-text');
+                const confirmBtnEl = document.getElementById('confirm-action-btn');
+
+                if (isCompleting) {
+                    headerEl.className = "bg-[#1B4332] px-5 py-4 flex items-center justify-between text-white border-b-2 border-[#C89D54]";
+                    iconEl.textContent = "✅";
+                    headingEl.textContent = "تأكيد إتمام القراءة";
+                    msgEl.textContent = "هل تريد تأكيد قراءة الجزء؟";
+                    confirmBtnEl.className = "flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all active:scale-95";
+                    confirmBtnEl.textContent = "تأكيد القراءة";
+                } else {
+                    headerEl.className = "bg-amber-800 px-5 py-4 flex items-center justify-between text-white border-b-2 border-amber-400";
+                    iconEl.textContent = "↩️";
+                    headingEl.textContent = "تأكيد إلغاء القراءة";
+                    msgEl.textContent = "هل تريد تأكيد إلغاء قراءة الجزء؟";
+                    confirmBtnEl.className = "flex-1 py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all active:scale-95";
+                    confirmBtnEl.textContent = "تأكيد الإلغاء";
+                }
+
+                openModal('confirm-modal');
+                return;
+            }
+
+            await applyStatusChange(slotIndex, nextStatus, assignedName, isLastWeek, weekKey);
+        };
+
+        // رسم وتحديث الواجهة بالكامل
+        function renderApp() {
+            const cycleInfo = calculateCycleInfo();
+            const isLastWeek = appState.viewMode === 'yesterday';
+            const targetOffset = isLastWeek ? cycleInfo.elapsedWeeks - 1 : cycleInfo.elapsedWeeks;
+            const targetStartDate = new Date(cycleInfo.effectiveDate);
+            if (isLastWeek) {
+                targetStartDate.setDate(targetStartDate.getDate() - 7);
+            }
+            const targetEndDate = new Date(targetStartDate);
+            targetEndDate.setDate(targetEndDate.getDate() + 7);
+
+            const weekKey = getWeekRecordKey(targetOffset);
+
+            // تحديث أزرار التبديل المقسمة
+            const btnToday = document.getElementById('btn-today');
+            const btnYesterday = document.getElementById('btn-yesterday');
+            const viewAlert = document.getElementById('view-mode-alert');
+
+            if (btnToday && btnYesterday && viewAlert) {
+                if (!isLastWeek) {
+                    btnToday.className = "px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#1B4332] text-white shadow-xs";
+                    btnYesterday.className = "px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-gray-900";
+                    btnYesterday.textContent = "الأسبوع الماضي (تفاعلي)";
+                    viewAlert.classList.add('hidden');
+                    viewAlert.classList.remove('inline-flex');
+                } else {
+                    btnYesterday.className = "px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-amber-600 text-white shadow-xs";
+                    btnToday.className = "px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-gray-900";
+                    btnYesterday.textContent = "الأسبوع الماضي (نشط)";
+                    viewAlert.classList.remove('hidden');
+                    viewAlert.classList.add('inline-flex');
+                }
+            }
+
+            // تحديث شارة الأسبوع في الدورة (من 1 إلى 30)
+            const displayCycleWeek = getDisplayWeekNumber(targetOffset);
+            const badgeEl = document.getElementById('cycle-day-badge');
+            if (badgeEl) {
+                if (appState.previewDayOffset !== null) {
+                    badgeEl.textContent = `معاينة: الأسبوع ${displayCycleWeek} من 30`;
+                    badgeEl.className = "px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-300 text-amber-950 shadow-sm";
+                } else {
+                    badgeEl.textContent = `الأسبوع ${displayCycleWeek} من 30`;
+                    badgeEl.className = "px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#C89D54] text-[#1B4332] shadow-sm";
+                }
+            }
+
+            // عرض نطاق الأسبوع الميلادي المنسق بالعربية
+            const dateOptions = { month: 'short', day: 'numeric' };
+            const yearOption = { year: 'numeric' };
+            const dateEl = document.getElementById('date-display');
+            if (dateEl) {
+                const startStr = targetStartDate.toLocaleDateString('ar-SA', dateOptions);
+                const endStr = targetEndDate.toLocaleDateString('ar-SA', { ...dateOptions, ...yearOption });
+                dateEl.textContent = `من ${startStr} (11:30 م) إلى ${endStr} (11:30 م)`;
+            }
+
+            // حساب الإحصائيات وبناء البطاقات
+            const grid = document.getElementById('cards-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let completedCount = 0;
+            let incompleteCount = 0;
+            let notTakenCount = 0;
+            let visibleCount = 0;
+
+            const normalizedQuery = normalizeArabicText(appState.searchQuery);
+
+            for (let i = 0; i < 30; i++) {
+                const juzNumber = i + 1;
+                const assignedName = getAssignedName(i, targetOffset);
+                const status = getSlotStatus(weekKey, i, assignedName);
+
+                if (status === 'completed') completedCount++;
+                else if (status === 'incomplete') incompleteCount++;
+                else notTakenCount++;
+
+                // تطبيق التصفية والبحث
+                const matchesFilter = appState.statusFilter === 'all' || appState.statusFilter === status;
+                const displayNameText = assignedName.trim() !== "" ? assignedName : "غير مأخوذ";
+                const searchableText = normalizeArabicText(`${displayNameText} الجزء ${juzNumber} ${juzNumber}`);
+                const matchesSearch = !normalizedQuery || searchableText.includes(normalizedQuery);
+
+                if (!matchesFilter || !matchesSearch) {
+                    continue;
+                }
+
+                visibleCount++;
+
+                // تحديد تصميم البطاقة حسب الحالة
+                let cardWrapperClass = '';
+                let badgeClass = '';
+                let statusPillHtml = '';
+
+                if (status === 'completed') {
+                    cardWrapperClass = 'bg-gradient-to-br from-emerald-50/90 to-teal-50/70 border-2 border-emerald-500/70 shadow-sm';
+                    badgeClass = 'bg-[#1B4332] text-[#F3D59B]';
+                    statusPillHtml = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white shadow-2xs">
+                            <span>✓</span>
+                            <span>تم الإنجاز</span>
+                        </span>
+                    `;
+                } else if (status === 'incomplete') {
+                    cardWrapperClass = 'bg-white border-2 border-sky-200 hover:border-sky-400 shadow-xs';
+                    badgeClass = 'bg-sky-100 text-sky-900 border border-sky-200';
+                    statusPillHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                            <span>غير منجز</span>
+                        </span>
+                    `;
+                } else {
+                    cardWrapperClass = 'bg-[#F7F3EB] border border-dashed border-[#C8B99E] hover:border-[#A67C37]';
+                    badgeClass = 'bg-[#E8DFCE] text-[#6B5B3E]';
+                    statusPillHtml = `
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#EDE5D5] text-[#6B5B3E]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#A67C37]"></span>
+                            <span>غير مأخوذ</span>
+                        </span>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = `juz-card ${cardWrapperClass} cursor-pointer rounded-xl sm:rounded-2xl p-2 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-3 min-h-[96px] sm:min-h-[125px] relative`;
+                card.onclick = () => window.handleCardClick(i);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="px-1.5 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold ${badgeClass}">
+                            الجزء ${juzNumber}
+                        </span>
+                        ${status === 'completed' ? '<span class="text-emerald-600 text-xs sm:text-base font-black">✦</span>' : ''}
+                    </div>
+
+                    <div class="my-auto py-0.5">
+                        <h3 class="text-xs sm:text-base md:text-[17px] font-extrabold text-gray-900 leading-tight sm:leading-snug line-clamp-2">
+                            ${escapeHtml(displayNameText)}
+                        </h3>
+                    </div>
+
+                    <div class="pt-1.5 sm:pt-2 border-t border-black/5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        ${statusPillHtml.replace('px-2.5 py-1 text-xs', 'px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-xs')}
+                        <span class="hidden md:inline text-[11px] font-bold text-gray-400">اضغط للتحديث</span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            }
+
+            // تحديث الإحصائيات وشريط التقدم
+            const totalIncompleteForList = incompleteCount + notTakenCount;
+            const percent = Math.round((completedCount / 30) * 100);
+
+            document.getElementById('stat-completed').textContent = `تم الإنجاز: ${completedCount}`;
+            document.getElementById('stat-incomplete').textContent = `غير منجز: ${incompleteCount}`;
+            document.getElementById('stat-not-taken').textContent = `غير مأخوذ: ${notTakenCount}`;
+            document.getElementById('progress-percent-text').textContent = `نسبة الإنجاز: ${percent}%`;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+            document.getElementById('incomplete-badge').textContent = totalIncompleteForList;
+            document.getElementById('visible-cards-count').textContent = `عرض ${visibleCount} من 30 جزءاً`;
+
+            // تحديث حالة أزرار التصفية النشطة
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = "filter-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F3EFE6] text-gray-700 hover:bg-gray-200/70 transition-all";
+            });
+            const activeFilterBtn = document.getElementById(`filter-${appState.statusFilter}`);
+            if (activeFilterBtn) {
+                activeFilterBtn.className = "filter-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#1B4332] text-white shadow-2xs transition-all";
+            }
+
+            // إظهار أو إخفاء حالة البحث الفارغة
+            const emptyState = document.getElementById('empty-search-state');
+            if (emptyState) {
+                if (visibleCount === 0) emptyState.classList.remove('hidden');
+                else emptyState.classList.add('hidden');
+            }
+        }
+
+        // توحيد الحروف العربية لتسهيل البحث
+        function normalizeArabicText(text) {
+            return text
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .trim();
+        }
+
+        // فتح نافذة قائمة غير المنجزين
+        window.openIncompleteModal = function() {
+            const cycleInfo = calculateCycleInfo();
+            const isLastWeek = appState.viewMode === 'yesterday';
+            const targetOffset = isLastWeek ? cycleInfo.elapsedWeeks - 1 : cycleInfo.elapsedWeeks;
+            const weekKey = getWeekRecordKey(targetOffset);
+
+            const titleEl = document.getElementById('incomplete-modal-title');
+            titleEl.innerHTML = isLastWeek 
+                ? "<span>📋</span><span>قائمة غير المنجزين (الأسبوع الماضي)</span>" 
+                : "<span>📋</span><span>قائمة غير المنجزين (هذا الأسبوع)</span>";
+
+            const container = document.getElementById('incomplete-list-container');
+            container.innerHTML = '';
+
+            const incompleteList = [];
+            for (let i = 0; i < 30; i++) {
+                const assignedName = getAssignedName(i, targetOffset);
+                const status = getSlotStatus(weekKey, i, assignedName);
+                if (status === 'incomplete' || status === 'not_taken') {
+                    incompleteList.push({
+                        juz: i + 1,
+                        name: assignedName.trim() !== "" ? assignedName : "غير مأخوذ",
+                        status: status
+                    });
+                }
+            }
+
+            if (incompleteList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-[#1B4332] font-bold">
+                        <div class="text-4xl mb-2">🎉</div>
+                        ما شاء الله! جميع الأجزاء الـ 30 تم إنجازها.
+                    </div>
+                `;
+            } else {
+                incompleteList.forEach(item => {
+                    const statusBadge = item.status === 'not_taken' 
+                        ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-stone-200 text-stone-700">غير مأخوذ</span>' 
+                        : '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-100 text-sky-800">غير منجز</span>';
+                    
+                    const row = document.createElement('div');
+                    row.className = "flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-[#E6DFD3] shadow-2xs";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-[#1B4332] text-[#F3D59B] text-xs font-extrabold flex items-center justify-center shrink-0">${item.juz}</span>
+                            <span class="font-extrabold text-gray-800 text-sm">${escapeHtml(item.name)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${statusBadge}
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+
+            openModal('incomplete-modal');
+        };
+
+        // نسخ قائمة غير المنجزين للحافظة لمشاركتها في الواتساب
+        window.copyIncompleteList = function() {
+            const cycleInfo = calculateCycleInfo();
+            const isLastWeek = appState.viewMode === 'yesterday';
+            const targetOffset = isLastWeek ? cycleInfo.elapsedWeeks - 1 : cycleInfo.elapsedWeeks;
+            const weekKey = getWeekRecordKey(targetOffset);
+            const displayCycleWeek = getDisplayWeekNumber(targetOffset);
+
+            const lines = [];
+            lines.push(`📖 *في ضيافة القرآن - الأسبوع ${displayCycleWeek} (${isLastWeek ? 'الأسبوع الماضي' : 'هذا الأسبوع'})*`);
+            lines.push(`*قائمة غير المنجزين:*`);
+            lines.push(`──────────────`);
+
+            let count = 0;
+            for (let i = 0; i < 30; i++) {
+                const assignedName = getAssignedName(i, targetOffset);
+                const status = getSlotStatus(weekKey, i, assignedName);
+                if (status === 'incomplete' || status === 'not_taken') {
+                    const label = assignedName.trim() !== "" ? assignedName : "غير مأخوذ";
+                    lines.push(`▫️ الجزء ${i + 1}: ${label}`);
+                    count++;
+                }
+            }
+
+            if (count === 0) {
+                showToast("لا يوجد غير منجزين لنسخ أسمائهم!", "🎉");
+                return;
+            }
+
+            copyTextToClipboard(lines.join('\n'), "تم نسخ قائمة غير المنجزين للواتساب");
+        };
+
+        // نسخ رابط المجموعة للمشتركين
+        window.copyGroupShareLink = function() {
+            const shareUrl = getShareableUrl();
+            copyTextToClipboard(shareUrl, "تم نسخ رابط الختمة! أرسله في الواتساب");
+        };
+
+        function copyTextToClipboard(text, successMsg) {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg, "📋");
+            } catch (err) {
+                showToast("تعذر النسخ تلقائياً", "❌");
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeModal = function(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'incomplete-modal') window.closeModal('incomplete-modal');
+            if (e.target.id === 'confirm-modal') window.cancelStatusChange();
+        });
+
+        let toastTimeout;
+        function showToast(message, icon = "✓") {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // فحص دوري كل دقيقة لتحديث اليوم تلقائياً عند حلول وقت الإقفال
+        setInterval(() => {
+            if (appState.previewDayOffset === null) {
+                renderApp();
+            }
+        }, 60000);
+
+        // بدء التشغيل والمزامنة الفورية
+        initRealtimeSync();
+    </script>
+</body>
+</html>
